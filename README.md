@@ -10,11 +10,12 @@ A hands-on data engineering course covering the core tools and concepts used in 
 
 ## Course Structure
 
-| Week | Topic | Resources | Status |
-|------|-------|-----------|--------|
-| [Week 1](#week-1--data-engineering-and-basic-sql) | Data engineering and Basic SQL | | In progress |
+| Week                                                        | Topic                                     | Resources                                                                                                                                                                                                                                                                                                                          | Status      |
+| ----------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| [Week 1](#week-1--data-engineering-and-basic-sql)           | Data engineering and Basic SQL            |                                                                                                                                                                                                                                                                                                                                    | In progress |
 | [Week 2](#week-2--string-functions-normalization--group-by) | String Functions, Normalization, GROUP BY | [Cheatsheet](https://bishalrijal.github.io/Data-Engineering-Course/Week2/week2_string_functions_cheatsheet.html) · [Normalization](https://bishalrijal.github.io/Data-Engineering-Course/Week2/normalization_exercise.html) · [GROUP BY](https://bishalrijal.github.io/Data-Engineering-Course/Week2/group_by_under_the_hood.html) | In progress |
-| [Week 3](#week-3--python-for-data-pipelines) | Python for Data Pipelines | [Python Pre-read](https://bishalrijal.github.io/Data-Engineering-Course/Week3/week3_python_preread.html) | In progress |
+| [Week 3](#week-3--python-for-data-pipelines)                | Python for Data Pipelines                 | [Python Pre-read](https://bishalrijal.github.io/Data-Engineering-Course/Week3/week3_python_preread.html)                                                                                                                                                                                                                           | In progress |
+| Week 4                                                      | Data Structures & Loops                   | [Data Structures Pre-read](https://bishalrijal.github.io/Data-Engineering-Course/Week4/week4_data_structures_preread.html)                                                                                                                                                                                                         | In progress |
 
 ---
 
@@ -22,32 +23,32 @@ A hands-on data engineering course covering the core tools and concepts used in 
 
 ### Files
 
-| File | Description |
-|------|-------------|
-| `README.md` | Setup and run instructions for this week |
-| `docker-compose.yml` | Launches a PostgreSQL 16 container with a persistent volume |
-| `load.py` | Python script to create the `rides` table and load `rides.csv` via PostgreSQL COPY |
-| `requirements.txt` | Python dependencies for this week |
-| `rides.csv` | Sample ride-sharing dataset (ride fares, distances, statuses across Nepali cities) |
+| File                 | Description                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| `README.md`          | Setup and run instructions for this week                                           |
+| `docker-compose.yml` | Launches a PostgreSQL 16 container with a persistent volume                        |
+| `load.py`            | Python script to create the `rides` table and load `rides.csv` via PostgreSQL COPY |
+| `requirements.txt`   | Python dependencies for this week                                                  |
+| `rides.csv`          | Sample ride-sharing dataset (ride fares, distances, statuses across Nepali cities) |
 
 ### Dataset Schema
 
 `rides.csv` — ride-level records from a fictional ride-sharing service.
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `ride_id` | int | Unique ride identifier |
-| `driver_name` | string | Driver full name |
-| `rider_name` | string | Rider full name |
-| `pickup_city` | string | City where the ride started |
-| `dropoff_city` | string | City where the ride ended |
-| `fare_amount` | float | Fare in NPR |
-| `ride_distance_km` | float | Trip distance in kilometers |
-| `ride_status` | string | `completed`, `cancelled`, or `no_show` |
-| `requested_at` | timestamp | When the ride was requested |
-| `completed_at` | timestamp | When the ride was completed (null if not completed) |
-| `rating` | float | Rider rating out of 5 (null if not completed) |
-| `payment_method` | string | `cash` or `card` |
+| Column             | Type      | Description                                         |
+| ------------------ | --------- | --------------------------------------------------- |
+| `ride_id`          | int       | Unique ride identifier                              |
+| `driver_name`      | string    | Driver full name                                    |
+| `rider_name`       | string    | Rider full name                                     |
+| `pickup_city`      | string    | City where the ride started                         |
+| `dropoff_city`     | string    | City where the ride ended                           |
+| `fare_amount`      | float     | Fare in NPR                                         |
+| `ride_distance_km` | float     | Trip distance in kilometers                         |
+| `ride_status`      | string    | `completed`, `cancelled`, or `no_show`              |
+| `requested_at`     | timestamp | When the ride was requested                         |
+| `completed_at`     | timestamp | When the ride was completed (null if not completed) |
+| `rating`           | float     | Rider rating out of 5 (null if not completed)       |
+| `payment_method`   | string    | `cash` or `card`                                    |
 
 ### Getting Started
 
@@ -115,25 +116,25 @@ This week covers three interconnected topics: cleaning messy string data, unders
 
 ### Interactive Resources
 
-| Resource | Link | What it covers |
-|----------|------|----------------|
-| String Functions Cheatsheet | [Open](https://bishalrijal.github.io/Data-Engineering-Course/Week2/week2_string_functions_cheatsheet.html) | Every key string function with live rides examples |
-| Normalization Exercise | [Open](https://bishalrijal.github.io/Data-Engineering-Course/Week2/normalization_exercise.html) | Fix a broken table through 1NF, 2NF, 3NF step by step |
-| GROUP BY Walkthrough | [Open](https://bishalrijal.github.io/Data-Engineering-Course/Week2/group_by_under_the_hood.html) | How HashAggregate works internally, phase by phase |
+| Resource                    | Link                                                                                                       | What it covers                                        |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| String Functions Cheatsheet | [Open](https://bishalrijal.github.io/Data-Engineering-Course/Week2/week2_string_functions_cheatsheet.html) | Every key string function with live rides examples    |
+| Normalization Exercise      | [Open](https://bishalrijal.github.io/Data-Engineering-Course/Week2/normalization_exercise.html)            | Fix a broken table through 1NF, 2NF, 3NF step by step |
+| GROUP BY Walkthrough        | [Open](https://bishalrijal.github.io/Data-Engineering-Course/Week2/group_by_under_the_hood.html)           | How HashAggregate works internally, phase by phase    |
 
 ### Files
 
-| File | Description |
-|------|-------------|
-| `week2_string_functions_cheatsheet.html` | Interactive string functions reference |
-| `normalization_exercise.html` | Step-by-step normalization walkthrough (1NF → 2NF → 3NF) |
-| `group_by_under_the_hood.html` | Interactive GROUP BY internals walkthrough |
-| `normalized_migration.sql` | Full schema for the normalized tables (`locations`, `drivers`, `passengers`, `payment_methods`, `trips`) |
-| `migrations/` | Sequential migration files — DDL first, then data inserts from the `rides` table |
-| `pipeline.py` | Runs all migration files in order to build and populate the normalized schema |
-| `query_drivers.py` | Assignment file — students complete the DB connection, query, and formatted output |
-| `.env.example` | Template for database credentials — copy to `.env` and fill in your values |
-| `requirements.txt` | Python dependencies for this week |
+| File                                     | Description                                                                                              |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `week2_string_functions_cheatsheet.html` | Interactive string functions reference                                                                   |
+| `normalization_exercise.html`            | Step-by-step normalization walkthrough (1NF → 2NF → 3NF)                                                 |
+| `group_by_under_the_hood.html`           | Interactive GROUP BY internals walkthrough                                                               |
+| `normalized_migration.sql`               | Full schema for the normalized tables (`locations`, `drivers`, `passengers`, `payment_methods`, `trips`) |
+| `migrations/`                            | Sequential migration files — DDL first, then data inserts from the `rides` table                         |
+| `pipeline.py`                            | Runs all migration files in order to build and populate the normalized schema                            |
+| `query_drivers.py`                       | Assignment file — students complete the DB connection, query, and formatted output                       |
+| `.env.example`                           | Template for database credentials — copy to `.env` and fill in your values                               |
+| `requirements.txt`                       | Python dependencies for this week                                                                        |
 
 ### Getting Started
 
@@ -153,7 +154,7 @@ cp .env.example .env
 
 # 3. Run the migration pipeline
 #    This creates the normalized tables and populates them from rides
-python ../Week1/load.py 
+python ../Week1/load.py
 python pipeline.py
 ```
 
@@ -260,6 +261,7 @@ yourname_weekN_queries.sql
 ```
 
 Examples:
+
 ```
 ram_sharma_week1_queries.sql
 sita_rai_week2_queries.sql
