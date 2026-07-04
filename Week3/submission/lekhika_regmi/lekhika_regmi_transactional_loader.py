@@ -2,35 +2,22 @@
 transactional_loader.py
 -----------------------
 Week 3 Assignment — Q5
-
-Complete the load_batch() function below.
-
-Requirements:
-  - Load a list of trip dicts into the trips table
-  - All rows must load inside a SINGLE transaction
-  - If ANY row fails, roll back the entire batch (no partial commits)
-  - Log what went wrong (which row, what error)
-  - Return the number of rows loaded (0 on failure)
-  - Never silently swallow errors — re-raise after rollback
-
-The connection boilerplate and INSERT SQL are provided.
-You write the body of load_batch() and main().
-
-Test your function with:
-  1. A clean batch of 5 rows — should commit and return 5
-  2. A batch where row 3 has rating=99 — should roll back and return 0
-     Verify: the DB row count is unchanged after the failed load.
 """
 
 import psycopg2
 import logging
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s  %(levelname)s  %(message)s"
 )
 logger = logging.getLogger(__name__)
+# in this file we use logging because it adds timestamps automaticaaly
+# useful in pipelines, it gives timstamps and severity levels
 
 DB_CONFIG = dict(
     host=os.getenv("DB_HOST"),
@@ -42,49 +29,47 @@ DB_CONFIG = dict(
 
 INSERT_SQL = """
     INSERT INTO trips (
-        driver_id, rider_id,
+        driver_id, passenger_id,
         pickup_location_id, dropoff_location_id,
         fare_amount, distance_km, status,
-        requested_at, completed_at, rating, payment_method
+        requested_at, completed_at, rating, payment_method_id
     ) VALUES (
-        %(driver_id)s, %(rider_id)s,
+        %(driver_id)s, %(passenger_id)s,
         %(pickup_location_id)s, %(dropoff_location_id)s,
         %(fare_amount)s, %(distance_km)s, %(status)s,
         %(requested_at)s, %(completed_at)s,
-        %(rating)s, %(payment_method)s
+        %(rating)s, %(payment_method_id)s
     )
 """
 
 
 def load_batch(conn, rows: list) -> int:
-    """
-    Load a batch of trip rows inside a single transaction.
 
-    Args:
-        conn:  An open psycopg2 connection
-        rows:  A list of dicts — each dict is one trip row
+    # conn.autocommit = False 
+    # setting autocommit false for explicit transaction control
+    # conn.autocommit = False is being called while PostgreSQL already has an open transaction from main()
+    # so we move it right after connection was created  before cur opens
+    # but since we are using psycopg2: it already operates with autocommit = False by default
+    cur = conn.cursor()
+    # open cursor
+    #  conn:  An open psycopg2 connection
 
-    Returns:
-        Number of rows loaded (0 if the batch failed and rolled back)
-
-    Raises:
-        Exception: re-raised after rollback so the caller knows it failed
-    """
-    # TODO: implement this function
-    #
-    # Steps:
-    #   1. Set conn.autocommit = False  (explicit transaction control)
-    #   2. Open a cursor
-    #   3. Loop through rows, executing INSERT_SQL for each
-    #      - track which row number you're on (for error logging)
-    #   4. If all succeed: conn.commit(), return len(rows)
-    #   5. If any fail:
-    #      - conn.rollback()
-    #      - log the error and which row caused it
-    #      - raise the exception so the caller sees the failure
-    #
-    # Hint: use a try / except / else pattern, or try / except with raise
-
+    try:
+        # loop with enumerate to track row number
+        for i, row in enumerate(rows):
+            cur.execute(INSERT_SQL, row)
+    except Exception as e:
+        # roll back, log , raise
+        conn.rollback()
+        logger.error(f"Error occured on row {i+1} due to the following error \n {e} \n Entire batch rollbacked")
+        cur.close()
+        raise #re-raises same exception to caller
+    else:
+        # commit on success
+        conn.commit() 
+        cur.close()
+        return len(rows)
+    
     pass  # replace this
 
 
@@ -95,14 +80,14 @@ def get_test_batches():
       - bad_batch:  5 trips where row 3 has an invalid rating (should roll back)
     """
     base = dict(
-        driver_id=1, rider_id=1,
+        driver_id=1, passenger_id=1,
         pickup_location_id=1, dropoff_location_id=2,
         fare_amount=250.00, distance_km=8.5,
         status="completed",
         requested_at="2025-01-15 09:00:00",
         completed_at="2025-01-15 09:35:00",
         rating=4.5,
-        payment_method="cash"
+        payment_method_id=1
     )
 
     good_batch = [{**base, "fare_amount": 100 * (i + 1)} for i in range(5)]
@@ -157,3 +142,20 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+"""
+TERMINAL OUTPUT 
+
+2026-07-04 18:35:43,611  INFO  Trips before any load: 5,001
+2026-07-04 18:35:43,612  INFO  --- Test 1: loading good batch (expect success) ---
+2026-07-04 18:35:43,653  INFO  Test 1 passed: 5 rows loaded
+2026-07-04 18:35:43,653  INFO  --- Test 2: loading bad batch (expect rollback) ---
+2026-07-04 18:35:43,658  ERROR  Error occured on row 3 due to the following error 
+ numeric field overflow
+DETAIL:  A field with precision 2, scale 1 must round to an absolute value less than 10^1.
+ 
+ Entire batch rollbacked
+2026-07-04 18:35:43,658  INFO  Test 2 passed: exception raised after rollback
+2026-07-04 18:35:43,660  INFO  Trips after both tests: 5,006
+2026-07-04 18:35:43,661  INFO  Net rows added: 5
+"""

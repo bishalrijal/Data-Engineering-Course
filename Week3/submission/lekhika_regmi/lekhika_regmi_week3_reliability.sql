@@ -14,31 +14,37 @@ CREATE INDEX idx_trips_driver_status ON trips(driver_id,status) -- composite ind
 --Execution Time:  0.728 ms       0.367 ms
 
 --Q2 completed_trips_view
-CREATE VIEW completed_trips_view AS
+CREATE OR REPLACE VIEW completed_trips_view AS
 SELECT 
-	t.trip_id,
-	d.name AS driver_name,
-	p.name AS passenger_name,
-	pck.city_name AS pickup_city,
-	drp.city_name AS dropoff_city,
-	t.status
-	FROM trips t 
-	JOIN drivers d ON t.driver_id = d.driver_id
-	JOIN passengers p ON t.passenger_id = p.passenger_id
-	JOIN locations pck ON t.pickup_location_id = pck.location_id
-	JOIN locations drp ON t.dropoff_location_id = drp.location_id
-	WHERE t.status = 'completed';
+    t.trip_id,
+    d.name AS driver_name,
+    p.name AS passenger_name,
+    pck.city_name AS pickup_city,
+    drp.city_name AS dropoff_city,
+    t.fare_amount,
+    t.distance_km,
+    t.rating,
+    pm.name AS payment_method,
+    t.requested_at,
+    t.completed_at
+FROM trips t 
+JOIN drivers d ON t.driver_id = d.driver_id
+JOIN passengers p ON t.passenger_id = p.passenger_id
+JOIN locations pck ON t.pickup_location_id = pck.location_id
+JOIN locations drp ON t.dropoff_location_id = drp.location_id
+LEFT JOIN payment_methods pm ON t.payment_method_id = pm.payment_method_id
+WHERE t.status = 'completed';
 
 SELECT COUNT(*) FROM completed_trips_view; 
 --2,863 
  SELECT * FROM completed_trips_view LIMIT 5;
---trip_id|driver_name |passenger_name |pickup_city|dropoff_city|status |
--------+------------+---------------+-----------+------------+---------+
---    3|Suresh Magar|Sanjay Maharjan|Hetauda    |Kathmandu   |completed|
---    4|Anita Rai   |Meena Adhikari |Pokhara    |Hetauda     |completed|
---    5|Priya Gurung|Meena Adhikari |Chitwan    |Kirtipur    |completed|
---    7|Deepak Thapa|Ashok Neupane  |Lalitpur   |Pokhara     |completed|
---    8|Bikash Karki|Prem Basnet    |Butwal     |Lalitpur    |completed|
+-- trip_id|driver_name |passenger_name |pickup_city|dropoff_city|fare_amount|distance_km|rating|payment_method|requested_at           |completed_at           |
+-- -------+------------+---------------+-----------+------------+-----------+-----------+------+--------------+-----------------------+-----------------------+
+--       3|Suresh Magar|Sanjay Maharjan|Hetauda    |Kathmandu   |     493.19|      35.77|   3.1|cash          |2024-04-07 07:26:37.000|2024-04-07 08:05:37.701|
+--       4|Anita Rai   |Meena Adhikari |Pokhara    |Hetauda     |     578.05|      20.78|   4.3|card          |2024-02-04 12:52:35.000|2024-02-04 13:50:12.306|
+--       5|Priya Gurung|Meena Adhikari |Chitwan    |Kirtipur    |     691.99|      40.82|   4.7|khalti        |2024-12-24 19:52:17.000|2024-12-24 20:49:20.689|
+--       7|Deepak Thapa|Ashok Neupane  |Lalitpur   |Pokhara     |     530.04|      30.16|   4.8|esewa         |2024-06-04 10:13:02.000|2024-06-04 11:04:19.703|
+--       8|Bikash Karki|Prem Basnet    |Butwal     |Lalitpur    |     775.90|      41.20|   4.7|cash          |2024-02-11 21:51:55.000|2024-02-11 22:17:27.341|
 
 --Q3 driver_summary_view
 
