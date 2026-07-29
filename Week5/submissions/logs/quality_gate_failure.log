@@ -1,0 +1,26 @@
+2026-07-29 07:32:01,380  INFO [extract.py:13] Extracted 25 from the table
+2026-07-29 07:32:01,400  INFO [load.py:21] 0 inserted to dim_driver
+2026-07-29 07:32:01,403  INFO [extract.py:13] Extracted 45 from the table
+2026-07-29 07:32:01,437  INFO [load.py:44] 0 inserted to dim_passenger
+2026-07-29 07:32:01,440  INFO [extract.py:13] Extracted 25 from the table
+2026-07-29 07:32:01,454  INFO [load.py:69] 0 inserted to dim_location
+2026-07-29 07:32:01,456  INFO [extract.py:13] Extracted 7 from the table
+2026-07-29 07:32:01,459  INFO [load.py:91] 0 inserted to dim_payment_method
+2026-07-29 07:32:01,461  INFO [extract.py:13] Extracted 10 from the table
+2026-07-29 07:32:01,465  INFO [load.py:114] 0 inserted to dim_promo_code
+2026-07-29 07:32:01,466  INFO [pipeline.py:91] Dimention table load completed on 0.09s
+2026-07-29 07:32:01,466  INFO [extract.py:172] Loading lookup table into memmory
+2026-07-29 07:32:01,471  INFO [pipeline.py:95] Lookup table extraction completed on 0.01s
+2026-07-29 07:32:01,475  INFO [extract.py:215] Watermark: 2026-06-29 21:53:01
+2026-07-29 07:32:01,476  INFO [extract.py:13] Extracted 0 from the table
+2026-07-29 07:32:01,476  INFO [pipeline.py:103] Trip extraction  completed on 0.00s
+2026-07-29 07:32:01,476  INFO [transform.py:110] Transformed 0 rows, skipped 0
+2026-07-29 07:32:01,477  INFO [pipeline.py:107] Transformation completed on 0.00s
+Traceback (most recent call last):
+  File "D:\LF DE Training\Data-Engineering-Course\Week5\submissions\pipeline.py", line 121, in <module>
+    main()
+  File "D:\LF DE Training\Data-Engineering-Course\Week5\submissions\pipeline.py", line 110, in main
+    run_quality_checks(fact_rows)
+  File "D:\LF DE Training\Data-Engineering-Course\Week5\submissions\quality.py", line 114, in run_quality_checks
+    raise DataQualityError(
+quality.DataQualityError: Quality check failed: row_count — 0 rows (min: 1)

@@ -1,0 +1,23 @@
+2026-07-29 08:08:11,439  INFO [extract.py:13] Extracted 25 from the table
+2026-07-29 08:08:11,455  INFO [load.py:21] 0 inserted to dim_driver
+2026-07-29 08:08:11,457  INFO [extract.py:13] Extracted 45 from the table
+2026-07-29 08:08:11,497  INFO [load.py:44] 0 inserted to dim_passenger
+2026-07-29 08:08:11,500  INFO [extract.py:13] Extracted 25 from the table
+2026-07-29 08:08:11,526  INFO [load.py:69] 0 inserted to dim_location
+2026-07-29 08:08:11,527  INFO [extract.py:13] Extracted 7 from the table
+2026-07-29 08:08:11,531  INFO [load.py:91] 0 inserted to dim_payment_method
+2026-07-29 08:08:11,534  INFO [extract.py:13] Extracted 10 from the table
+2026-07-29 08:08:11,543  INFO [load.py:114] 0 inserted to dim_promo_code
+2026-07-29 08:08:11,544  INFO [pipeline.py:91] Dimention table load completed on 0.11s
+2026-07-29 08:08:11,544  INFO [extract.py:178] Loading lookup table into memmory
+2026-07-29 08:08:11,549  INFO [pipeline.py:95] Lookup table extraction completed on 0.01s
+2026-07-29 08:08:11,551  INFO [extract.py:221] Watermark: 2026-06-29 21:53:01
+2026-07-29 08:08:11,554  INFO [extract.py:13] Extracted 1 from the table
+2026-07-29 08:08:11,554  INFO [extract.py:146] Incremental extract: 1 trips extracted
+2026-07-29 08:08:11,554  INFO [pipeline.py:103] Trip extraction  completed on 0.00s
+2026-07-29 08:08:11,554  INFO [transform.py:110] Transformed 1 rows, skipped 0
+2026-07-29 08:08:11,554  INFO [pipeline.py:107] Transformation completed on 0.00s
+2026-07-29 08:08:11,554  INFO [quality.py:124] Quality gate passed: 1 rows, 5 checks
+2026-07-29 08:08:11,554  INFO [pipeline.py:111] Quality Check completed on 0.00s
+2026-07-29 08:08:11,558  INFO [load.py:160] 1 inserted to fact_trips
+2026-07-29 08:08:11,560  INFO [pipeline.py:114] Trip table load completed on 0.01s
